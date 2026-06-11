@@ -1,0 +1,6 @@
+checkpoint/
+data/stream_input/
+data/alerts/
+job_output.log
+__pycache__/
+*.pyc
