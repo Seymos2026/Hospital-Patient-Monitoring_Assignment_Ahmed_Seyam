@@ -98,7 +98,7 @@ As windows finalize you will see per-window tables and alerts like:
 *****************************************************
 ```
 
-Take the screenshot of this console output for the submission.
+
 
 To re-run from scratch, clear the working directories first:
 
@@ -153,12 +153,3 @@ state instead of several, which matters when monitoring many patients.
    input files have been processed and the watermark value, so the query can
    restart without re-counting or skipping data.
 
-## Mapping to the assignment requirements
-
-| Requirement | Where |
-|---|---|
-| Public dataset (10k–50k rows) | Kaggle `prokashbarmancu/iomt-alert`, 24,000-row replay |
-| `readStream` with watched directory | `streaming_job.py` — `spark.readStream...csv(INPUT_DIR)` |
-| Window aggregation with `withWatermark` | `streaming_job.py` — 2-min tumbling window, 1-min watermark |
-| Alert condition as filtered output stream | `streaming_job.py` — `process_batch` filters elevated consecutive windows, prints alerts, writes `data/alerts/` |
-| Screenshot of alert firing | run the two commands above, capture Terminal 1 |

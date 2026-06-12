@@ -1,15 +1,3 @@
-"""
-Hospital Patient Monitoring - Spark Structured Streaming job (Scenario B).
-
-Reads ICU vital-sign records from a watched directory (simulated IoMT stream),
-computes the average heart rate per patient over a 2-minute TUMBLING window
-(with a watermark for late data), and raises a clinical alert when a patient's
-average heart rate exceeds 100 bpm in TWO CONSECUTIVE windows.
-
-Run:
-    python3 streaming_job.py
-(then start stream_simulator.py in a second terminal)
-"""
 
 import os
 import sys
@@ -40,9 +28,7 @@ SCHEMA = StructType([
     StructField("body_temp", DoubleType()),
 ])
 
-# Driver-side state for the consecutive-window rule:
-# patient_id -> end timestamp of that patient's most recent ELEVATED window.
-# A new elevated window whose start equals this end is "consecutive".
+
 last_elevated_window_end = {}
 
 

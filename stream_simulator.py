@@ -1,24 +1,3 @@
-"""
-IoMT stream simulator for the Hospital Patient Monitoring assignment.
-
-Default mode replays the Kaggle dataset (prokashbarmancu/iomt-alert,
-"IoMT Health Monitoring") as a live ICU feed: it downloads the dataset with
-kagglehub, then drops one CSV file per minute of event time into the watched
-directory that streaming_job.py reads with readStream.
-
-The Kaggle file is a 50,000-row snapshot with no timestamp column and a
-unique Patient Number per row, so streaming structure is imposed at replay
-time (the assignment asks to *simulate* streaming):
-  - patient_id  = "P" + (Patient Number mod 50)  -> a ward of 50 ICU patients
-  - event_time  = base + (row_index // 50) * 10s -> one reading per patient
-                                                    every 10 s, in row order
-
-Usage:
-    python3 stream_simulator.py                  # replay Kaggle dataset
-    python3 stream_simulator.py --rows 12000     # smaller sample
-    python3 stream_simulator.py --synthetic      # synthetic fallback feed
-"""
-
 import argparse
 import csv
 import os
